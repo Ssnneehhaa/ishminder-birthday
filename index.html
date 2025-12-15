@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy 22nd Birthday Ishi 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #b3d9ff);
+  color: #fff;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* INTRO */
+#intro {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ffb6c1, #b3d9ff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: introFade 1s ease forwards;
+  animation-delay: 4s;
+}
+.cake { font-size: 6rem; animation: slideIn 2s ease forwards; }
+.wink { font-size: 1.5rem; animation: wink 1s infinite alternate; }
+
+@keyframes slideIn { from {transform: translateX(-200px);opacity:0;} to {opacity:1;} }
+@keyframes wink { from {opacity:1;} to {opacity:.5;} }
+@keyframes introFade { to {opacity:0;visibility:hidden;} }
+
+/* SPARKLES */
+.sparkle {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite;
+  opacity: .8;
+}
+@keyframes twinkle {
+  0%,100% {opacity:.5;transform:scale(.5);}
+  50% {opacity:1;transform:scale(1.5);}
+}
+
+/* LAYOUT */
+header { padding: 80px 20px 40px; }
+header h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 3.5rem;
+}
+section { padding: 60px 20px; }
+.card {
+  background: rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 800px;
+  margin: 30px auto;
+  backdrop-filter: blur(10px);
+}
+h2 { font-family: 'Pacifico', cursive; font-size: 2.2rem; }
+
+/* GIFTS */
+.gifts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap: 20px;
+}
+.gift {
+  background: rgba(255,255,255,0.25);
+  padding: 20px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform .3s;
+}
+.gift:hover { transform: scale(1.1); }
+.gift span { font-size: 2.5rem; }
+
+/* GIFT OPEN */
+.gift.opening {
+  animation: giftOpen .6s ease;
+  box-shadow: 0 0 25px rgba(255,182,193,.9);
+}
+@keyframes giftOpen {
+  50% { transform: scale(1.15) translateY(-6px); }
+}
+
+/* BUTTON */
+.btn {
+  background: linear-gradient(135deg,#ff69b4,#87cefa);
+  border: none;
+  padding: 15px 30px;
+  border-radius: 30px;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* VIDEO */
+video {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 20px;
+  margin-top: 20px;
+  display: none;
+}
+
+/* CANDLE */
+.candle { font-size: 4rem; }
+.flame {
+  display: inline-block;
+  animation: flicker .6s infinite alternate;
+}
+@keyframes flicker {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(.9); opacity: .6; }
+}
+.flame.out {
+  animation: none;
+  opacity: 0;
+  transform: scale(0);
+}
+
+/* HEART */
+.heart {
+  font-size: 4rem;
+  animation: pulse 1s infinite;
+  margin-bottom: 10px;
+}
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.modal-content {
+  background: linear-gradient(135deg,#ffc0cb,#add8e6);
+  padding: 30px;
+  border-radius: 25px;
+  max-width: 420px;
+  animation: pop .4s ease;
+  text-align: left;
+}
+@keyframes pop { from {transform:scale(.6);opacity:0;} to {opacity:1;} }
+
+.typing {
+  white-space: pre-line;
+  line-height: 1.6;
+  word-spacing: 2px;
+}
+
+.close {
+  margin-top: 15px;
+  background: white;
+  color: #ff69b4;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  top: -10vh;
+  width: 10px;
+  height: 14px;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="cake">🎂</div>
+  <div class="wink">😉 Bringing cake for the birthday queen</div>
+</div>
+
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener('click', () => {
+  document.getElementById('bgMusic').play();
+}, { once: true });
+</script>
+
+<!-- SPARKLES -->
+<script>
+for(let i=0;i<80;i++){
+  const s=document.createElement('div');
+  s.className='sparkle';
+  s.style.top=Math.random()*100+'vh';
+  s.style.left=Math.random()*100+'vw';
+  document.body.appendChild(s);
+}
+</script>
+
+<header>
+<h1>Happy 22nd Birthday, Ishminder 💕</h1>
+<p>This sparkly little corner is just for you ✨</p>
+</header>
+
+<section>
+
+<!-- GIFTS -->
+<div class="card">
+<h2>🎀 Little Things I Wish For You</h2>
+<p><em>Click slowly. These are meant to be felt 💕</em></p>
+
+<div class="gifts">
+  <div class="gift" onclick="openGift(this,'👑 Queen Energy',queenMsg)">
+    <span>👑</span><p>Queen Energy</p>
+  </div>
+  <div class="gift" onclick="openGift(this,'💄 Barbie Glam',glamMsg)">
+    <span>💄</span><p>Barbie Glam</p>
+  </div>
+  <div class="gift" onclick="openGift(this,'🌸 Endless Happiness',happyMsg)">
+    <span>🌸</span><p>Endless Happiness</p>
+  </div>
+  <div class="gift" onclick="openGift(this,'✨ Dreams Come True',dreamMsg)">
+    <span>✨</span><p>Dreams Come True</p>
+  </div>
+  <div class="gift" onclick="openGift(this,'🤍 A Virtual Hug',hugMsg,true)">
+    <span>🤍</span><p>Virtual Hug</p>
+  </div>
+</div>
+</div>
+
+<!-- CANDLE -->
+<div class="card">
+<h2>🎂 Make a Wish</h2>
+<div class="candle">🕯️ <span id="flame" class="flame">🔥</span></div>
+<br>
+<button class="btn" onclick="blowCandle()">Blow the Candle 💨</button>
+</div>
+
+<!-- VIDEO -->
+<div class="card">
+<h2>🎥 A Special Video</h2>
+<button class="btn" onclick="playVideo()">Play My Birthday Wish 🎂</button>
+<video id="bdayVideo" controls>
+  <source src="birthday-video.mp4" type="video/mp4">
+</video>
+</div>
+
+</section>
+
+<footer>Made with 💖 for Ishminder Kaur</footer>
+
+<!-- MODAL -->
+<div class="modal" id="giftModal">
+<div class="modal-content">
+<h3 id="modalTitle"></h3>
+<div id="modalMessage" class="typing"></div>
+<button class="close" onclick="giftModal.style.display='none'">Close 🎀</button>
+</div>
+</div>
+
+<script>
+const queenMsg=`You have this quiet strength that people feel instantly.
+You don’t need permission to shine — you just do.
+Never forget you were born to lead 👑✨`;
+
+const glamMsg=`Aaj taa vaddi sohni lagdi kudiye 💄💖`;
+
+
+const happyMsg=`I wish you a life that feels soft on hard days
+and bright on the good ones 🌸`;
+
+const dreamMsg=`Every dream you hold matters.
+ Wish you success, money, 
+handsome 6 feet jatt munda ✨`;
+
+
+const hugMsg=`If I were there right now,
+I’d hug you tight and remind you —
+you are deeply loved 🤍`;
+
+let typing;
+
+function openGift(el,title,msg,isHug=false){
+  el.classList.add('opening');
+  setTimeout(()=>el.classList.remove('opening'),600);
+
+  giftModal.style.display='flex';
+  modalTitle.innerText=title;
+  modalMessage.innerHTML='';
+
+  if(isHug){
+    modalMessage.innerHTML='<div class="heart">💗</div>';
+    setTimeout(()=>typeText(msg),2000);
+  } else {
+    typeText(msg);
+  }
+}
+
+function typeText(msg){
+  let i=0;
+  clearInterval(typing);
+  modalMessage.innerHTML='';
+  typing=setInterval(()=>{
+    modalMessage.innerHTML+=msg[i]===' '?'&nbsp;':msg[i];
+    if(++i>=msg.length) clearInterval(typing);
+  },35);
+}
+
+function blowCandle(){
+  document.getElementById('flame').classList.add('out');
+  confetti();
+  setTimeout(()=>{
+    openGift({classList:{add(){},remove(){}}},'🌠 Wish Sent!',
+    'Your wish has been sent to the universe ✨💖\nMay magic always find you, Ishi 🌸');
+  },800);
+}
+
+function playVideo(){
+  const video=document.getElementById('bdayVideo');
+  const music=document.getElementById('bgMusic');
+  video.style.display='block';
+  video.play();
+  music.pause();
+  video.onended=()=>music.play();
+}
+
+function confetti(){
+  const colors=['#ff69b4','#ffc0cb','#add8e6','#fff'];
+  for(let i=0;i<200;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=(Math.random()*1.5+1.5)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
